@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>System Alert</title>
+  <style>
+    body {
+      background-color: #000;
+      color: #00ff41;
+      font-family: "Courier New", Courier, monospace;
+      padding: 25px;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+    .red { color: #ff2a2a; font-weight: bold; }
+    .yellow { color: #ffd700; }
+    .green { color: #00ff41; }
+  </style>
+</head>
+<body>
+  <div id="screen"></div>
+
+  <script>
+    const screen = document.getElementById("screen");
+    const friendName = prompt("Friend's name:") || "Friend";
+    const friendCity = prompt("Friend's city (optional):") || "";
+
+    function fakeIP() {
+      return `${Math.floor(Math.random()*223)+1}.${Math.floor(Math.random()*255)}.${Math.floor(Math.random()*255)}.${Math.floor(Math.random()*254)+1}`;
+    }
+
+    function sleep(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    async function typeLine(text, className = "green", delay = 35) {
+      const line = document.createElement("div");
+      line.className = className;
+      screen.appendChild(line);
+      for (let ch of text) {
+        line.textContent += ch;
+        await sleep(delay);
+      }
+    }
+
+    async function runPrank() {
+      await typeLine("!!! WARNING: UNAUTHORIZED ACCESS DETECTED !!!", "red", 25);
+      await sleep(1000);
+      await typeLine("Initializing remote connection...", "green", 30);
+      await typeLine("Target locked: " + fakeIP(), "yellow", 30);
+      await typeLine("Scanning open ports [##############################] 100%", "green", 25);
+      await typeLine("Port 22 .......... OPEN", "green", 20);
+      await typeLine("Port 443 ......... OPEN", "green", 20);
+      await typeLine("Port 3389 ........ VULNERABLE", "red", 20);
+      await sleep(700);
+      await typeLine("DEVICE ....... " + navigator.platform.toUpperCase(), "red", 40);
+      if (friendCity.trim() !== "") {
+        await typeLine("LOCATION ..... " + friendCity.toUpperCase(), "red", 40);
+      }
+      await typeLine("TIME ......... " + new Date().toLocaleTimeString(), "red", 40);
+      await sleep(1000);
+      screen.appendChild(document.createElement("br"));
+      await typeLine(`I KNOW WHO YOU ARE, ${friendName.toUpperCase()}.`, "red", 70);
+      await sleep(800);
+      await typeLine("I KNOW WHERE YOU ARE.", "red", 70);
+      await sleep(800);
+      await typeLine("I AM WATCHING YOU RIGHT NOW...", "red", 90);
+      await sleep(1000);
+      await typeLine("see you", "red", 90);
+    }
+
+    runPrank();
+  </script>
+</body>
+</html>
